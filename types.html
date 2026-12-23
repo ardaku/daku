@@ -167,7 +167,13 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="portal-types"><a class="header" href="#portal-types">Portal Types</a></h1>
-<p>There are common type definitions shared between the portals' APIs</p>
+<p>There are common type definitions shared between the portals' APIs.  Unlike the
+primitive types, these types are not union-backed.  So a <code>Word</code> is half the size
+of <code>Size</code> on 64-bit WebAssembly.</p>
+<p><code>Vector</code> — A 4-D floating point vector
+: <code>kuru     struct Vector: (         # X position (-left +right)         x: Fp32         # Y position (-up +down)         y: Fp32         # Z position (-back +front)         z: Fp32         # W position (0 = vector, 1 = position)         w: Fp32     )     </code></p>
+<p><code>Dimensions</code> — A 2-D integer width / height pair
+: <code>kuru     struct Dimensions: (         w: Half         h: Half     )     </code></p>
 
                     </main>
 
@@ -177,7 +183,7 @@
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="text.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="positions.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -191,7 +197,7 @@
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="text.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="positions.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>

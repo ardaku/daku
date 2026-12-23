@@ -238,73 +238,104 @@ representation)</p>
 : <code>kuru     struct List[T]: (         size: Size         data: Addr[T]     )     </code></p>
 <p><code>Buff</code> — Buffer
 : <code>kuru     struct Buff: (         list: List[Byte]     )     </code></p>
+<p><code>Text</code> — UTF-8 Formatted Text
+: <code>kuru     struct Text: (         buff: Buff     )     </code></p>
 <p><code>MsgQ</code> — Message Queue
 : <code>kuru     struct MsgQ: (         ready: List[Data]         queue: List[Data :: Daku]     )     </code></p>
 <p><code>Daku</code> — Daku Message (template)
 : <code>kuru     struct Daku: (         size: Size         chan: Size         data: List[_]         ...     )     </code></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="runtime"><a class="header" href="#runtime">Runtime</a></h1>
-<p>The Daku runtime can be used alone or with other parts of the Daku
-specification.  When using Daku, your target is a Daku plugin app.  The Daku
-runtime specification defines how to asynchronously communicate between the
-plugin and the host app (which could either be another WASM sandboxed Daku
-plugin or a native Daku engine like Ardaku).</p>
-<h2 id="guest-exports-host-imports"><a class="header" href="#guest-exports-host-imports">Guest Exports (Host Imports)</a></h2>
+<p>The Daku runtime defines how the <strong>host</strong> and <strong>guest</strong> communicate with each
+other.  The Daku runtime can be used without the <strong>portal</strong> specification if
+desired.  When using Daku, the guest target is a Daku plugin WebAssembly app.</p>
+<h2 id="32-bit-runtime"><a class="header" href="#32-bit-runtime">32-Bit Runtime</a></h2>
 <ul>
-<li>Export 32-bit memory as <code>m</code></li>
-<li>Export function <code>main() -&gt; ()</code> as <code>a</code></li>
-<li>Export ready list global <code>List[ptr[Command]]</code> pointer as <code>r</code></li>
-</ul>
-<h2 id="guest-imports-host-exports"><a class="header" href="#guest-imports-host-exports">Guest Imports (Host Exports)</a></h2>
+<li>Exports 32-bit memory as <code>m</code></li>
+<li>Exports $queue func as <code>q</code>
 <ul>
-<li>Import function <code>ar(cmd_size, cmd_addr)</code> Asynchronous Request (Retconned from
-"Ardaku")</li>
+<li>Parameter $ready is <code>(thread &lt;&lt; 16) | ready.size</code></li>
+<li>Returns address to an array of <code>MsgQ</code> (sized to the number of async
+threads)</li>
 </ul>
+</li>
+</ul>
+<pre><code class="language-wat">(module
+  (memory (export "m") 1)
+
+  (global $msg_queue i32 (i32.const 1024))
+
+  (func $queue (export "q") (param $ready i32) (result i32)
+    (global.get $msg_queue)
+  )
+)
+</code></pre>
+<h2 id="64-bit-runtime"><a class="header" href="#64-bit-runtime">64-Bit Runtime</a></h2>
+<ul>
+<li>Exports 64-bit memory as <code>m</code></li>
+<li>Exports $queue func as <code>q</code>
+<ul>
+<li>Parameter $ready is <code>(thread &lt;&lt; 32) | ready.size</code></li>
+<li>Returns address to an array of <code>MsgQ</code> (sized to the number of async
+threads)</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-wat">(module
+  (memory (export "m") 1)
+
+  (global $msg_queue i64 (i64.const 1024))
+
+  (func $queue (export "q") (param $ready i64) (result i64)
+    (global.get $msg_queue)
+  )
+)
+</code></pre>
 <h2 id="plugin-communication-flow"><a class="header" href="#plugin-communication-flow">Plugin Communication Flow</a></h2>
 <ul>
-<li>Host calls guest's <code>a()</code> function</li>
-<li>Guest creates a list of commands</li>
-<li>Guest calls host's <code>ar()</code> function with list of commands</li>
-<li>Host executes commands, when at least one completes, returns from <code>ar()</code>
-having set the data at pointer <code>r</code> in memory <code>m</code> to a list (using default
-length as capacity) of completed <code>ptr[Command]</code> list</li>
-<li>Guest loops through the <code>ptr[Command]</code> ready-list and processes them, may
-either free or reüse the command structures</li>
-<li>Guest generates new list of commands, calling <code>ar()</code> again (repeat)</li>
-<li>Guest's <code>a()</code> function completes and plugin has stopped</li>
-</ul>
-<h2 id="function-ar"><a class="header" href="#function-ar"><em>Function</em>: <code>ar()</code></a></h2>
-<pre><code class="language-wat">(import "daku" "ar" (func $event
-   (param $cmd_size i32) ;; List[ptr[Command]].size
-   (param $cmd_addr i32) ;; List[ptr[Command]].addr
-))
-</code></pre>
-<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
+<li><strong>Host</strong> calls <strong>guest's</strong> <code>q()</code> func</li>
+<li>Guest generates <strong>messages</strong> to queue and returns them</li>
+<li>Host waits for a number of messages to be processed and calls <code>q()</code> again
 <ul>
-<li><code>$cmd_size</code> The size of the data pointed to by <code>$cmd_addr</code></li>
-<li><code>$cmd_addr</code> A pointer in the wasm memory to a <code>Command</code> list of size
-<code>$cmd_size</code></li>
+<li>Calls <code>q()</code> when no more messages can be processed</li>
+<li>Calls <code>q()</code> when the first asynchronous message (and any completed at the
+same time) is ready</li>
+</ul>
+</li>
+<li>Guest reads <code>$ready</code> and processes the events</li>
+<li>Guest generates messages to queue in the <strong>message queue</strong> and returns them</li>
+<li>Continue until host sets the ready list capacity to zero, when the host
+stops running the guest plugin</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="channels"><a class="header" href="#channels">Channels</a></h1>
-<h2 id="portal-channels"><a class="header" href="#portal-channels">Portal Channels</a></h2>
-<p>Portal channels represent a bus (and permission to talk to it) on the computer.
-Portal channels are opened before the program starts (based on the <code>daku</code> custom
-section).  Going in order of the portals, will allocate channels in ascending
-order starting from 1.  Each portal allocates one channel.  They can not and
-will not be closed until the WASM module exits.</p>
+<p>A <strong>guest</strong> can send data on a <strong>channel</strong> to the <strong>host</strong> through a
+<strong>message</strong>.  There are three types of channels.</p>
 <h2 id="channel-0"><a class="header" href="#channel-0">Channel 0</a></h2>
-<p>Channel 0 is a special channel that allows you to send arbitrary bytes
-(<a href="./buffer.html"><code>Buffer</code></a>) to the host from the guest.  This is what a custom
-plugin API would use.  Sending commands on a channel opened to portal 0 may also
-open "Device Channels".  The buffer sent is re-written with received bytes, and
-the <code>Command.channel</code> field set to number of device channels opened.</p>
+<p>This channel is always open.  It allows the guest to send custom messages to the
+host and receive responses through an <strong>event series</strong>.</p>
+<pre><code class="language-kuru">struct ChanZero: (
+    size: Size(8)
+    chan: Size(0)
+    send: Buff
+    # Message kind
+    kind: Size
+    # Event series ready
+    evsr: Size
+    recv: Buff
+)
+</code></pre>
+<h2 id="portal-channels"><a class="header" href="#portal-channels">Portal Channels</a></h2>
+<p>Portal channels are optional channels that define standard ways to communicate
+between the guest and the host.  A portal channel represents permission to
+interface with a specific hardware or operating system component.  The standard
+way to allocate portals is with the Daku Custom Section.  Upon instantiating the
+guest module, the portals are opened as consecutive channels starting at index 1
+which stay open until the guest plugin is stopped.</p>
 <h2 id="device-channels"><a class="header" href="#device-channels">Device Channels</a></h2>
-<p>Device channels represent something (physically or virtually) connected to a
-bus.  Device channels are opened by sending commands to channels (this command
-is not allowed to fail if constructed properly, even if the data is stale - so
-you may open a channel to a disconnected device).  They are allocated after the
-portal channels.  When the device channel is closed it's number goes into a
-garbage list.  The last ID is popped off the garbage list when opening a new
-device channel (if it exists).</p>
+<p>Device channels represent a physically or virtually connected device.  They can
+be opened or closed.  Opening a device channel happens via an event series.
+They are allocated starting after the last portal channel.  A garbage list is
+used when a device channel is closed for allocating new channels with the lowest
+ID available.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="daku-custom-section"><a class="header" href="#daku-custom-section">Daku Custom Section</a></h1>
 <p>The Daku custom section is a WebAssembly custom section that must follow the
 order of conventional sections</p>
@@ -319,29 +350,18 @@ portal IDs.</p>
 <p>For details on the experimental nucleide extension see
 <a href="https://docs.rs/nucleide/latest/nucleide/#daku-daku">https://docs.rs/nucleide/latest/nucleide/#daku-daku</a></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="portal-types"><a class="header" href="#portal-types">Portal Types</a></h1>
-<p>There are common type definitions shared between the portals' APIs</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="text"><a class="header" href="#text">Text</a></h1>
-<h2 id="type-text-subtype-of-list"><a class="header" href="#type-text-subtype-of-list"><em>Type</em>: <code>Text</code> (subtype of <code>List</code>)</a></h2>
-<p>A buffer of UTF-8 text.</p>
-<h3 id="fields"><a class="header" href="#fields">Fields</a></h3>
-<ul>
-<li><code>text: Buffer</code> UTF-8 formatted buffer</li>
-</ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="vector"><a class="header" href="#vector">Vector</a></h1>
-<h2 id="type-vector"><a class="header" href="#type-vector"><em>Type</em>: <code>Vector</code></a></h2>
-<p>A 4-dimensional vector.</p>
-<h3 id="fields-1"><a class="header" href="#fields-1">Fields</a></h3>
-<ul>
-<li><code>x: num</code> X position (-left +right)</li>
-<li><code>y: num</code> Y position (-up +down)</li>
-<li><code>z: num</code> Z position (-back +front)</li>
-<li><code>w: num</code> W position (0 = vector, 1 = position)</li>
-</ul>
+<p>There are common type definitions shared between the portals' APIs.  Unlike the
+primitive types, these types are not union-backed.  So a <code>Word</code> is half the size
+of <code>Size</code> on 64-bit WebAssembly.</p>
+<p><code>Vector</code> — A 4-D floating point vector
+: <code>kuru     struct Vector: (         # X position (-left +right)         x: Fp32         # Y position (-up +down)         y: Fp32         # Z position (-back +front)         z: Fp32         # W position (0 = vector, 1 = position)         w: Fp32     )     </code></p>
+<p><code>Dimensions</code> — A 2-D integer width / height pair
+: <code>kuru     struct Dimensions: (         w: Half         h: Half     )     </code></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="positions"><a class="header" href="#positions">Positions</a></h1>
 <h2 id="type-positions-subtype-of-list"><a class="header" href="#type-positions-subtype-of-list"><em>Type</em>: <code>Positions</code> (subtype of <code>List</code>)</a></h2>
 <p>A list of audio channel physical positions relative to the user at the origin.</p>
 <p>The position must either be a unit vector (length of 1) or all zeros (center).</p>
-<h3 id="fields-2"><a class="header" href="#fields-2">Fields</a></h3>
+<h3 id="fields"><a class="header" href="#fields">Fields</a></h3>
 <ul>
 <li><code>list: List[Vector]</code> - List of speakers / microphones in configuration.
 <ul>
@@ -355,7 +375,7 @@ portal IDs.</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="audio"><a class="header" href="#audio">Audio</a></h1>
 <h2 id="type-audio"><a class="header" href="#type-audio"><em>Type</em>: <code>Audio</code></a></h2>
 <p>A buffer of floating-point audio.</p>
-<h3 id="fields-3"><a class="header" href="#fields-3">Fields</a></h3>
+<h3 id="fields-1"><a class="header" href="#fields-1">Fields</a></h3>
 <ul>
 <li><code>size: val</code>
 <ul>
@@ -441,22 +461,10 @@ FLAC/SMPTE/ITU-R recommendations.</li>
 </ol>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="dimensions"><a class="header" href="#dimensions">Dimensions</a></h1>
-<h2 id="type-dimensions"><a class="header" href="#type-dimensions"><em>Type</em>: <code>Dimensions</code></a></h2>
-<p>A 2-D integer width/height pair.</p>
-<h3 id="fields-4"><a class="header" href="#fields-4">Fields</a></h3>
-<ul>
-<li><code>size: val</code> Dimensions pair
-<ul>
-<li><code>width: half</code> Width in pixels</li>
-<li><code>height: half</code> Height in pixels</li>
-</ul>
-</li>
-</ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="raster"><a class="header" href="#raster">Raster</a></h1>
 <h2 id="type-raster"><a class="header" href="#type-raster"><em>Type</em>: <code>Raster</code></a></h2>
 <p>A buffer of pixels (image, picture, video, etc.).</p>
-<h3 id="fields-5"><a class="header" href="#fields-5">Fields</a></h3>
+<h3 id="fields-2"><a class="header" href="#fields-2">Fields</a></h3>
 <ul>
 <li><code>size: Dimensions</code> Size of the image</li>
 <li><code>addr: ptr</code> List of <code>size.width</code> * <code>size.height</code> pixels by row according to
@@ -489,14 +497,14 @@ format.</li>
 <li>TAI not UTC, meaning that a leap second gets representation, rather than
 being represented as repeat of previous second as it would be in unix time.</li>
 </ul>
-<h3 id="fields-6"><a class="header" href="#fields-6">Fields</a></h3>
+<h3 id="fields-3"><a class="header" href="#fields-3">Fields</a></h3>
 <ul>
 <li><code>micros: long</code></li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="date"><a class="header" href="#date">Date</a></h1>
 <h2 id="type-date"><a class="header" href="#type-date"><em>Type</em>: <code>Date</code></a></h2>
 <p>A naïve date (unspecified timezone)</p>
-<h3 id="fields-7"><a class="header" href="#fields-7">Fields</a></h3>
+<h3 id="fields-4"><a class="header" href="#fields-4">Fields</a></h3>
 <ul>
 <li><code>year: half</code> Range: 0 ~ 65_535</li>
 <li><code>month: byte</code> Range: 1 ~ 12</li>
@@ -505,7 +513,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="time"><a class="header" href="#time">Time</a></h1>
 <h2 id="type-time"><a class="header" href="#type-time"><em>Type</em>: <code>Time</code></a></h2>
 <p>A naïve time (unspecified timezone)</p>
-<h3 id="fields-8"><a class="header" href="#fields-8">Fields</a></h3>
+<h3 id="fields-5"><a class="header" href="#fields-5">Fields</a></h3>
 <ul>
 <li><code>hour: byte</code> Range: 0 ~ 23</li>
 <li><code>minute: byte</code> Range: 1 ~ 59</li>
@@ -514,7 +522,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="datetime"><a class="header" href="#datetime">DateTime</a></h1>
 <h2 id="type-datetime"><a class="header" href="#type-datetime"><em>Type</em>: <code>DateTime</code></a></h2>
 <p>A naïve date and time (unspecified timezone)</p>
-<h3 id="fields-9"><a class="header" href="#fields-9">Fields</a></h3>
+<h3 id="fields-6"><a class="header" href="#fields-6">Fields</a></h3>
 <ul>
 <li><code>date: Date</code> The date</li>
 <li><code>time: Time</code> The time</li>
@@ -522,7 +530,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="lang"><a class="header" href="#lang">Lang</a></h1>
 <h2 id="type-lang"><a class="header" href="#type-lang"><em>Type</em>: <code>Lang</code></a></h2>
 <p>Spoken language</p>
-<h3 id="fields-10"><a class="header" href="#fields-10">Fields</a></h3>
+<h3 id="fields-7"><a class="header" href="#fields-7">Fields</a></h3>
 <ul>
 <li><code>identifier: [byte; 2]</code></li>
 </ul>
@@ -534,7 +542,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="region"><a class="header" href="#region">Region</a></h1>
 <h2 id="type-region"><a class="header" href="#type-region"><em>Type</em>: <code>Region</code></a></h2>
 <p>Region code</p>
-<h3 id="fields-11"><a class="header" href="#fields-11">Fields</a></h3>
+<h3 id="fields-8"><a class="header" href="#fields-8">Fields</a></h3>
 <ul>
 <li><code>identifier: [byte; 2]</code></li>
 </ul>
@@ -546,7 +554,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="langregion"><a class="header" href="#langregion">LangRegion</a></h1>
 <h2 id="type-langregion"><a class="header" href="#type-langregion"><em>Type</em>: <code>LangRegion</code></a></h2>
 <p>A spoken language plus a region code for dialect</p>
-<h3 id="fields-12"><a class="header" href="#fields-12">Fields</a></h3>
+<h3 id="fields-9"><a class="header" href="#fields-9">Fields</a></h3>
 <ul>
 <li><code>lang: Lang</code> The language</li>
 <li><code>region: Region</code> The region to specify dialect</li>
@@ -554,7 +562,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="leapsecond"><a class="header" href="#leapsecond">LeapSecond</a></h1>
 <h2 id="type-leapsecond"><a class="header" href="#type-leapsecond"><em>Type</em>: <code>LeapSecond</code></a></h2>
 <p>A leap second</p>
-<h3 id="fields-13"><a class="header" href="#fields-13">Fields</a></h3>
+<h3 id="fields-10"><a class="header" href="#fields-10">Fields</a></h3>
 <ul>
 <li><code>year: half</code> Which year</li>
 <li><code>month: byte</code> Always the last day of the month (0-11)</li>
@@ -563,7 +571,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="timedesignation"><a class="header" href="#timedesignation">TimeDesignation</a></h1>
 <h2 id="type-timedesignation"><a class="header" href="#type-timedesignation"><em>Type</em>: <code>TimeDesignation</code></a></h2>
 <p>Name of a timezone</p>
-<h3 id="fields-14"><a class="header" href="#fields-14">Fields</a></h3>
+<h3 id="fields-11"><a class="header" href="#fields-11">Fields</a></h3>
 <ul>
 <li><code>designation: int</code></li>
 </ul>
@@ -574,7 +582,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="timeadjustment"><a class="header" href="#timeadjustment">TimeAdjustment</a></h1>
 <h2 id="type-timeadjustment"><a class="header" href="#type-timeadjustment"><em>Type</em>: <code>TimeAdjustment</code></a></h2>
 <p>A time adjustment like daylight savings time</p>
-<h3 id="fields-15"><a class="header" href="#fields-15">Fields</a></h3>
+<h3 id="fields-12"><a class="header" href="#fields-12">Fields</a></h3>
 <ul>
 <li><code>old: DateTime</code> Old time</li>
 <li><code>new: DateTime</code> New time</li>
@@ -582,7 +590,7 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="timezone"><a class="header" href="#timezone">TimeZone</a></h1>
 <h2 id="type-timezone"><a class="header" href="#type-timezone"><em>Type</em>: <code>TimeZone</code></a></h2>
 <p>A timezone specification</p>
-<h3 id="fields-16"><a class="header" href="#fields-16">Fields</a></h3>
+<h3 id="fields-13"><a class="header" href="#fields-13">Fields</a></h3>
 <ul>
 <li><code>designation: TimeDesignation</code> Name of the timezone</li>
 <li><code>extension: opt[_]</code>: Reserved for timezone specification extensions</li>
@@ -591,7 +599,7 @@ year 0</li>
 <li><code>adjustments: List[TimeAdjustment]</code> List of adjustments made in this timezone</li>
 <li><code>leap_seconds: List[LeapSecond]</code>: List of leap seconds</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="portals"><a class="header" href="#portals">Portals</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="portals-"><a class="header" href="#portals-">Portals 🧪</a></h1>
 <p>Portals allow Daku applications to interface with the hardware and environment /
 OS.  The environment is not required to grant access to all portals requested by
 the application, and may either stop the application or mock out a fake
@@ -603,14 +611,14 @@ risk for possibly needing to deprecating portals in the future.  That said, it's
 ok to pack smaller pieces of data into one value if 32-bits can be guaranteed to
 most likely never be needed.</p>
 <p>Portals should also make use of shared high-level <a href="./types.html">types</a>.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x00---log"><a class="header" href="#0x00---log">0x00 - Log</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="0x00---log-"><a class="header" href="#0x00---log-">0x00 - Log 🧪</a></h1>
 <p>Log a message with an associated target and log level, usually to help with
 debugging.</p>
 <h2 id="readiness"><a class="header" href="#readiness">Readiness</a></h2>
 <p>Becomes ready once logging has completed (stopping the process after ready
 wouldn't result in a partially-formed log message).</p>
 <h2 id="command-log"><a class="header" href="#command-log"><em>Command</em>: <code>Log</code></a></h2>
-<h3 id="fields-17"><a class="header" href="#fields-17">Fields</a></h3>
+<h3 id="fields-14"><a class="header" href="#fields-14">Fields</a></h3>
 <ul>
 <li><code>[_; _]</code>
 <ul>
@@ -644,7 +652,7 @@ wouldn't result in a partially-formed log message).</p>
 <li>If address at <code>message.addr + message.size - 1</code> has no page</li>
 <li>If address at <code>target.addr + target.size - 1</code> has no page</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x01---prompt"><a class="header" href="#0x01---prompt">0x01 - Prompt</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="0x01---prompt-"><a class="header" href="#0x01---prompt-">0x01 - Prompt 🧪</a></h1>
 <p>Receive a line of textual user input from a debugging console.</p>
 <p>The text appended to the buffer won't contain the newline character.</p>
 <h2 id="readiness-1"><a class="header" href="#readiness-1">Readiness</a></h2>
@@ -655,7 +663,7 @@ wouldn't result in a partially-formed log message).</p>
 </ol>
 <h2 id="command-prompt"><a class="header" href="#command-prompt"><em>Command</em>: <code>Prompt</code></a></h2>
 <p>Read textual user input from some source.</p>
-<h3 id="fields-18"><a class="header" href="#fields-18">Fields</a></h3>
+<h3 id="fields-15"><a class="header" href="#fields-15">Fields</a></h3>
 <ul>
 <li><code>capacity: ptr[int]</code> - (In/Out) Pointer to capacity of <code>command</code>.</li>
 <li><code>command: ptr[Text]</code> - (In/Out) Pointer to user-sent line of input.</li>
@@ -689,7 +697,7 @@ channel has been opened)
 </li>
 </ul>
 <h2 id="command-fetch"><a class="header" href="#command-fetch"><em>Command</em>: <code>Fetch</code></a></h2>
-<h3 id="fields-19"><a class="header" href="#fields-19">Fields</a></h3>
+<h3 id="fields-16"><a class="header" href="#fields-16">Fields</a></h3>
 <ul>
 <li><code>url: Text</code> - URL to do an HTTPS request to (does not include <code>https://</code>
 protocol)</li>
@@ -785,7 +793,7 @@ ready list.</p>
 successful connetion, in one of the 4 categories has exceeded 255</li>
 </ul>
 <h2 id="command-serve"><a class="header" href="#command-serve"><em>Command</em>: <code>Serve</code></a></h2>
-<h3 id="fields-20"><a class="header" href="#fields-20">Fields</a></h3>
+<h3 id="fields-17"><a class="header" href="#fields-17">Fields</a></h3>
 <ul>
 <li><code>config: val</code>
 <ul>
@@ -843,7 +851,7 @@ error is set to 0).</li>
 <li>The client is ready for more data (<code>poll</code> set to <code>Continue</code>)</li>
 </ul>
 <h2 id="command-client"><a class="header" href="#command-client"><em>Command</em>: <code>Client</code></a></h2>
-<h3 id="fields-21"><a class="header" href="#fields-21">Fields</a></h3>
+<h3 id="fields-18"><a class="header" href="#fields-18">Fields</a></h3>
 <ul>
 <li><code>content: List[byte]</code> Content body to send.</li>
 <li><code>poll: opt[Poll]</code> (In/Out) Pointer to poll state (In:Server, Out:Client)</li>

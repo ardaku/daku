@@ -167,26 +167,35 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="channels"><a class="header" href="#channels">Channels</a></h1>
-<h2 id="portal-channels"><a class="header" href="#portal-channels">Portal Channels</a></h2>
-<p>Portal channels represent a bus (and permission to talk to it) on the computer.
-Portal channels are opened before the program starts (based on the <code>daku</code> custom
-section).  Going in order of the portals, will allocate channels in ascending
-order starting from 1.  Each portal allocates one channel.  They can not and
-will not be closed until the WASM module exits.</p>
+<p>A <strong>guest</strong> can send data on a <strong>channel</strong> to the <strong>host</strong> through a
+<strong>message</strong>.  There are three types of channels.</p>
 <h2 id="channel-0"><a class="header" href="#channel-0">Channel 0</a></h2>
-<p>Channel 0 is a special channel that allows you to send arbitrary bytes
-(<a href="./buffer.html"><code>Buffer</code></a>) to the host from the guest.  This is what a custom
-plugin API would use.  Sending commands on a channel opened to portal 0 may also
-open "Device Channels".  The buffer sent is re-written with received bytes, and
-the <code>Command.channel</code> field set to number of device channels opened.</p>
+<p>This channel is always open.  It allows the guest to send custom messages to the
+host and receive responses through an <strong>event series</strong>.</p>
+<pre><code class="language-kuru">struct ChanZero: (
+    size: Size(8)
+    chan: Size(0)
+    send: Buff
+    # Message kind
+    kind: Size
+    # Event series ready
+    evsr: Size
+    recv: Buff
+)
+</code></pre>
+<h2 id="portal-channels"><a class="header" href="#portal-channels">Portal Channels</a></h2>
+<p>Portal channels are optional channels that define standard ways to communicate
+between the guest and the host.  A portal channel represents permission to
+interface with a specific hardware or operating system component.  The standard
+way to allocate portals is with the Daku Custom Section.  Upon instantiating the
+guest module, the portals are opened as consecutive channels starting at index 1
+which stay open until the guest plugin is stopped.</p>
 <h2 id="device-channels"><a class="header" href="#device-channels">Device Channels</a></h2>
-<p>Device channels represent something (physically or virtually) connected to a
-bus.  Device channels are opened by sending commands to channels (this command
-is not allowed to fail if constructed properly, even if the data is stale - so
-you may open a channel to a disconnected device).  They are allocated after the
-portal channels.  When the device channel is closed it's number goes into a
-garbage list.  The last ID is popped off the garbage list when opening a new
-device channel (if it exists).</p>
+<p>Device channels represent a physically or virtually connected device.  They can
+be opened or closed.  Opening a device channel happens via an event series.
+They are allocated starting after the last portal channel.  A garbage list is
+used when a device channel is closed for allocating new channels with the lowest
+ID available.</p>
 
                     </main>
 

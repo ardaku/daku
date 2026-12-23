@@ -171,6 +171,8 @@
 : <code>kuru     struct List[T]: (         size: Size         data: Addr[T]     )     </code></p>
 <p><code>Buff</code> — Buffer
 : <code>kuru     struct Buff: (         list: List[Byte]     )     </code></p>
+<p><code>Text</code> — UTF-8 Formatted Text
+: <code>kuru     struct Text: (         buff: Buff     )     </code></p>
 <p><code>MsgQ</code> — Message Queue
 : <code>kuru     struct MsgQ: (         ready: List[Data]         queue: List[Data :: Daku]     )     </code></p>
 <p><code>Daku</code> — Daku Message (template)

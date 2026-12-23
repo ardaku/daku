@@ -167,46 +167,66 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="runtime"><a class="header" href="#runtime">Runtime</a></h1>
-<p>The Daku runtime can be used alone or with other parts of the Daku
-specification.  When using Daku, your target is a Daku plugin app.  The Daku
-runtime specification defines how to asynchronously communicate between the
-plugin and the host app (which could either be another WASM sandboxed Daku
-plugin or a native Daku engine like Ardaku).</p>
-<h2 id="guest-exports-host-imports"><a class="header" href="#guest-exports-host-imports">Guest Exports (Host Imports)</a></h2>
+<p>The Daku runtime defines how the <strong>host</strong> and <strong>guest</strong> communicate with each
+other.  The Daku runtime can be used without the <strong>portal</strong> specification if
+desired.  When using Daku, the guest target is a Daku plugin WebAssembly app.</p>
+<h2 id="32-bit-runtime"><a class="header" href="#32-bit-runtime">32-Bit Runtime</a></h2>
 <ul>
-<li>Export 32-bit memory as <code>m</code></li>
-<li>Export function <code>main() -&gt; ()</code> as <code>a</code></li>
-<li>Export ready list global <code>List[ptr[Command]]</code> pointer as <code>r</code></li>
-</ul>
-<h2 id="guest-imports-host-exports"><a class="header" href="#guest-imports-host-exports">Guest Imports (Host Exports)</a></h2>
+<li>Exports 32-bit memory as <code>m</code></li>
+<li>Exports $queue func as <code>q</code>
 <ul>
-<li>Import function <code>ar(cmd_size, cmd_addr)</code> Asynchronous Request (Retconned from
-"Ardaku")</li>
+<li>Parameter $ready is <code>(thread &lt;&lt; 16) | ready.size</code></li>
+<li>Returns address to an array of <code>MsgQ</code> (sized to the number of async
+threads)</li>
 </ul>
+</li>
+</ul>
+<pre><code class="language-wat">(module
+  (memory (export "m") 1)
+
+  (global $msg_queue i32 (i32.const 1024))
+
+  (func $queue (export "q") (param $ready i32) (result i32)
+    (global.get $msg_queue)
+  )
+)
+</code></pre>
+<h2 id="64-bit-runtime"><a class="header" href="#64-bit-runtime">64-Bit Runtime</a></h2>
+<ul>
+<li>Exports 64-bit memory as <code>m</code></li>
+<li>Exports $queue func as <code>q</code>
+<ul>
+<li>Parameter $ready is <code>(thread &lt;&lt; 32) | ready.size</code></li>
+<li>Returns address to an array of <code>MsgQ</code> (sized to the number of async
+threads)</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-wat">(module
+  (memory (export "m") 1)
+
+  (global $msg_queue i64 (i64.const 1024))
+
+  (func $queue (export "q") (param $ready i64) (result i64)
+    (global.get $msg_queue)
+  )
+)
+</code></pre>
 <h2 id="plugin-communication-flow"><a class="header" href="#plugin-communication-flow">Plugin Communication Flow</a></h2>
 <ul>
-<li>Host calls guest's <code>a()</code> function</li>
-<li>Guest creates a list of commands</li>
-<li>Guest calls host's <code>ar()</code> function with list of commands</li>
-<li>Host executes commands, when at least one completes, returns from <code>ar()</code>
-having set the data at pointer <code>r</code> in memory <code>m</code> to a list (using default
-length as capacity) of completed <code>ptr[Command]</code> list</li>
-<li>Guest loops through the <code>ptr[Command]</code> ready-list and processes them, may
-either free or reüse the command structures</li>
-<li>Guest generates new list of commands, calling <code>ar()</code> again (repeat)</li>
-<li>Guest's <code>a()</code> function completes and plugin has stopped</li>
-</ul>
-<h2 id="function-ar"><a class="header" href="#function-ar"><em>Function</em>: <code>ar()</code></a></h2>
-<pre><code class="language-wat">(import "daku" "ar" (func $event
-   (param $cmd_size i32) ;; List[ptr[Command]].size
-   (param $cmd_addr i32) ;; List[ptr[Command]].addr
-))
-</code></pre>
-<h3 id="parameters"><a class="header" href="#parameters">Parameters</a></h3>
+<li><strong>Host</strong> calls <strong>guest's</strong> <code>q()</code> func</li>
+<li>Guest generates <strong>messages</strong> to queue and returns them</li>
+<li>Host waits for a number of messages to be processed and calls <code>q()</code> again
 <ul>
-<li><code>$cmd_size</code> The size of the data pointed to by <code>$cmd_addr</code></li>
-<li><code>$cmd_addr</code> A pointer in the wasm memory to a <code>Command</code> list of size
-<code>$cmd_size</code></li>
+<li>Calls <code>q()</code> when no more messages can be processed</li>
+<li>Calls <code>q()</code> when the first asynchronous message (and any completed at the
+same time) is ready</li>
+</ul>
+</li>
+<li>Guest reads <code>$ready</code> and processes the events</li>
+<li>Guest generates messages to queue in the <strong>message queue</strong> and returns them</li>
+<li>Continue until host sets the ready list capacity to zero, when the host
+stops running the guest plugin</li>
 </ul>
 
                     </main>
