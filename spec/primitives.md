@@ -1,22 +1,28 @@
 # Primitives
 
-Daku defines a few shared types that can be used in the command definitions.
-Occasionally, a command should use a custom type that packs data better, but it
-should match similarly to another type defined here.
+The Daku API has one main primitive which is `Data`; a type that holds 32
+arbitrary bits on wasm32 and 64 arbitrary bits on wasm64.
 
-## Primitives
- - `val` Arbitrary untyped 32 bits
- - `int` 32-bit integer
- - `num` 32-bit floating point (May require all 1 bits for NaN representation)
+Interpretations of this type can be represented as a union of these variants:
 
----
+`Addr`
+  : 32-bit (wasm32) or 64-bit (wasm64) pointer address
 
- - `long` 64-bit integer
- - `half` 16-bit integer
- - `byte` 8-bit integer
- - `nybl` 4-bit integer
+`Size`
+  : 32-bit (wasm32) or 64-bit (wasm64) integer
 
----
+`Word`
+  : 32-bit integer
 
- - `ptr[T]` 32-bit address
- - `opt[T]` 32-bit address or Null (0)
+`Half`
+  : 16-bit integer
+
+`Byte`
+  : 8-bit integer
+
+`Nybl`
+  : 4-bit integer
+
+`Fp32`
+  : 32-bit floating point (`Word(-1).Data().Fp32()` is only valid NaN
+    representation)

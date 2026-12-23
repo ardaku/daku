@@ -1,6 +1,7 @@
 # Summary
 
  - [Introduction](./introduction.md)
+   - [Why](./why.md)
  - [Glossary](./glossary.md)
  - [Primitives](./primitives.md)
    - [List](./list.md)

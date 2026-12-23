@@ -1,22 +1,20 @@
 # Introduction
 
 Daku is an asynchronous host interface abstraction API for WebAssembly plugins,
-drivers, applications, and more!  Daku is both an API and a file format.  Ardaku
-is an engine you can use for running Daku modules on different Wasm runtimes.
+drivers, applications, and more!  
 
-## Daku Specification v1.0.0-pre.0 (draft v15)
+## Daku Specification v1.0.0 (draft)
 
-The current version of Daku targets the full WebAssembly 2.0 spec without any
-non-standard or experimental features.
+The current version of Daku targets the full [WebAssembly 3.0 spec] without any
+non-standard or experimental features (both 32 and 64-bit WebAssembly are
+supported).
 
-## Goals
+## Related Projects
 
- - Simple
- - Efficient
- - Modular
- - Minimal (in API surface, and memory footprint)
- - Asynchronous
- - Backwards Compatible
- - Reduced context switching
- - Security-first
- - First-class multimedia portals (WASI compatible)
+ - [Ardaku] will be an engine you can use for running Daku modules on either
+   wasmtime or wasmi
+ - [Nucleide] will be a WebAssembly custom section specification for Daku apps
+
+[WebAssembly 3.0 spec]: https://webassembly.github.io/spec/core/
+[Ardaku]: https://github.com/ardaku/ardaku
+[Nucleide]: https://github.com/ardaku/nucleide

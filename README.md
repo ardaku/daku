@@ -1,4 +1,4 @@
-# Daku v1.0.0-pre.0 (draft v15)
+# Daku v1.0.0 (draft)
 
 > Asynchronous host interface abstraction API for WebAssembly plugins, drivers,
 > applications, and more! 
@@ -6,25 +6,6 @@
 The `daku` crate is designed to be used for applications that run within a host,
 such as a plugin in an application, or a driver in an operating system, and even
 a program in an operation system (similar to WASI), and more!
-
-## Goals
- 
- - Simple
- - Efficient
- - Modular
- - Minimal (in API surface, and memory footprint)
- - Asynchronous
- - Backwards Compatible
- - Reduced context switching
- - Security-first
- - First-class multimedia portals (WASI compatible)
-
-## Compiling
-
-```shell
-RUSTFLAGS="--cfg daku" cargo build --target=wasm32-unknown-unknown
-RUSTDOCFLAGS="--cfg daku" cargo doc --target=wasm32-unknown-unknown
-```
 
 ## License
 

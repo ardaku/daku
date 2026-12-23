@@ -1,23 +1,39 @@
 # Glossary
 
-### Guest
-A program that interfaces with the Daku API.
+Guest
+  : A program that interfaces with the Daku API.
 
-### Host
-The program that embeds the guest.
+Host
+  : The program that embeds the **guest**.
 
-### Command
-A command is a data structure that is sent from the guest to the host.
-All commands execute once and complete asynchronously.  Any command may be
-canceled.
+Message
+  : A message is a data structure that is sent from the **guest** to the
+    **host**.  Messages themselves are synchronous, although a number of
+    **events** may become ready as a result of a message.  A new message is
+    required to cancel further **events**.
 
-### Channel
-Channels receieve commands from the guest.  For the guest to receive data, the
-guest must send a memory address of a buffer to the host; The buffer then gets
-overwritten upon completion of the command.
+Message Queue
+  : A message queue is a data structure containing multiple **messages** which
+    are sent from the **guest** to the **host** all at once.
 
-### Portal
-Portals are channels that get opened before execution of the guest WebAssembly
-module begins.  A custom command portal is always opened at channel 0.  Other
-portals can be opened using the portal extension, which provides
-system-interface APIs similar to what WASI does.
+Event
+  : A data structure shared between the **host** to the **guest** as the result
+    of an asynchronous trigger.
+
+Event Series
+  : An unbounded series of **events** that starts and stops triggering based on
+    messages.
+
+Stream
+   : An **Event Series** that transfers data from the **host** to the **guest**
+
+Sink
+   : An **Event Series** that transfers data from the **guest** to the **host**
+
+Channel
+   : A channel is a unique index to receives **messages** from the **guest**.
+     Different channels take different messages.
+
+Portal
+   : A portal is a defined **message** API with optional **event series** for
+     facilitating the **guest** interacting with the **host**.
