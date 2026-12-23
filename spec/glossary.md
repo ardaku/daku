@@ -17,12 +17,13 @@ Message Queue
     are sent from the **guest** to the **host** all at once.
 
 Event
-  : A data structure shared between the **host** to the **guest** as the result
-    of an asynchronous trigger.
+  : A data structure shared from the **host** to the **guest** as the result of
+    an asynchronous trigger, and sent back to the **host** once the
+    **message queue** is sent.
 
 Event Series
   : An unbounded series of **events** that starts and stops triggering based on
-    messages.
+    messages; a data structure that seriates events.
 
 Stream
    : An **Event Series** that transfers data from the **host** to the **guest**

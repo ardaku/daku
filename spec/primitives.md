@@ -5,8 +5,8 @@ arbitrary bits on wasm32 and 64 arbitrary bits on wasm64.
 
 Interpretations of this type can be represented as a union of these variants:
 
-`Addr`
-  : 32-bit (wasm32) or 64-bit (wasm64) pointer address
+`Addr[T]`
+  : 32-bit (wasm32) or 64-bit (wasm64) pointer address to `T`
 
 `Size`
   : 32-bit (wasm32) or 64-bit (wasm64) integer
