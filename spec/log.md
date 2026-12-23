@@ -1,4 +1,4 @@
-# 0x00 - Log
+# 0x00 - Log 🧪
 
 Log a message with an associated target and log level, usually to help with
 debugging.

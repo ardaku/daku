@@ -1,27 +1,39 @@
 # Channels
 
-## Portal Channels
-
-Portal channels represent a bus (and permission to talk to it) on the computer.
-Portal channels are opened before the program starts (based on the `daku` custom
-section).  Going in order of the portals, will allocate channels in ascending
-order starting from 1.  Each portal allocates one channel.  They can not and
-will not be closed until the WASM module exits.  
+A **guest** can send data on a **channel** to the **host** through a
+**message**.  There are three types of channels.
 
 ## Channel 0
 
-Channel 0 is a special channel that allows you to send arbitrary bytes
-([`Buffer`](./buffer.html)) to the host from the guest.  This is what a custom
-plugin API would use.  Sending commands on a channel opened to portal 0 may also
-open "Device Channels".  The buffer sent is re-written with received bytes, and
-the `Command.channel` field set to number of device channels opened.
+This channel is always open.  It allows the guest to send custom messages to the
+host and receive responses through an **event series**.
+
+```kuru
+struct ChanZero: (
+    size: Size(8)
+    chan: Size(0)
+    send: Buff
+    # Message kind
+    kind: Size
+    # Event series ready
+    evsr: Size
+    recv: Buff
+)
+```
+
+## Portal Channels
+
+Portal channels are optional channels that define standard ways to communicate
+between the guest and the host.  A portal channel represents permission to
+interface with a specific hardware or operating system component.  The standard
+way to allocate portals is with the Daku Custom Section.  Upon instantiating the
+guest module, the portals are opened as consecutive channels starting at index 1
+which stay open until the guest plugin is stopped.
 
 ## Device Channels
 
-Device channels represent something (physically or virtually) connected to a
-bus.  Device channels are opened by sending commands to channels (this command
-is not allowed to fail if constructed properly, even if the data is stale - so
-you may open a channel to a disconnected device).  They are allocated after the
-portal channels.  When the device channel is closed it's number goes into a
-garbage list.  The last ID is popped off the garbage list when opening a new
-device channel (if it exists).
+Device channels represent a physically or virtually connected device.  They can
+be opened or closed.  Opening a device channel happens via an event series.
+They are allocated starting after the last portal channel.  A garbage list is
+used when a device channel is closed for allocating new channels with the lowest
+ID available.

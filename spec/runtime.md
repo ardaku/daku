@@ -1,46 +1,58 @@
 # Runtime
 
-The Daku runtime can be used alone or with other parts of the Daku
-specification.  When using Daku, your target is a Daku plugin app.  The Daku
-runtime specification defines how to asynchronously communicate between the
-plugin and the host app (which could either be another WASM sandboxed Daku
-plugin or a native Daku engine like Ardaku).
+The Daku runtime defines how the **host** and **guest** communicate with each
+other.  The Daku runtime can be used without the **portal** specification if
+desired.  When using Daku, the guest target is a Daku plugin WebAssembly app.
 
-## Guest Exports (Host Imports)
+## 32-Bit Runtime
 
- - Export 32-bit memory as `m`
- - Export function `main() -> ()` as `a`
- - Export ready list global `List[ptr[Command]]` pointer as `r`
+ - Exports 32-bit memory as `m`
+ - Exports $queue func as `q`
+   - Parameter $ready is `(thread << 16) | ready.size`
+   - Returns address to an array of `MsgQ` (sized to the number of async
+     threads)
 
-## Guest Imports (Host Exports)
+```wat
+(module
+  (memory (export "m") 1)
 
- - Import function `ar(cmd_size, cmd_addr)` Asynchronous Request (Retconned from
-   "Ardaku")
+  (global $msg_queue i32 (i32.const 1024))
+
+  (func $queue (export "q") (param $ready i32) (result i32)
+    (global.get $msg_queue)
+  )
+)
+```
+
+## 64-Bit Runtime
+
+ - Exports 64-bit memory as `m`
+ - Exports $queue func as `q`
+   - Parameter $ready is `(thread << 32) | ready.size`
+   - Returns address to an array of `MsgQ` (sized to the number of async
+     threads)
+
+```wat
+(module
+  (memory (export "m") 1)
+
+  (global $msg_queue i64 (i64.const 1024))
+
+  (func $queue (export "q") (param $ready i64) (result i64)
+    (global.get $msg_queue)
+  )
+)
+```
 
 ## Plugin Communication Flow
 
- - Host calls guest's `a()` function
- - Guest creates a list of commands
- - Guest calls host's `ar()` function with list of commands
- - Host executes commands, when at least one completes, returns from `ar()`
-   having set the data at pointer `r` in memory `m` to a list (using default
-   length as capacity) of completed `ptr[Command]` list
- - Guest loops through the `ptr[Command]` ready-list and processes them, may
-   either free or reüse the command structures
- - Guest generates new list of commands, calling `ar()` again (repeat)
- - Guest's `a()` function completes and plugin has stopped
-
-## *Function*: `ar()`
-
-```wat
-(import "daku" "ar" (func $event
-   (param $cmd_size i32) ;; List[ptr[Command]].size
-   (param $cmd_addr i32) ;; List[ptr[Command]].addr
-))
-```
-
-### Parameters
-
- - `$cmd_size` The size of the data pointed to by `$cmd_addr`
- - `$cmd_addr` A pointer in the wasm memory to a `Command` list of size
-   `$cmd_size`
+ - **Host** calls **guest's** `q()` func
+ - Guest generates **messages** to queue and returns them
+ - Host waits for a number of messages to be processed and calls `q()` again
+   - Calls `q()` when no more messages can be processed
+   - Calls `q()` when the first asynchronous message (and any completed at the
+     same time) is ready
+ - Guest reads `$ready` and processes the events
+ - Guest generates messages to queue in the **message queue** and returns them
+ - Continue until host sets the ready list capacity to zero, when the host
+   stops running the guest plugin

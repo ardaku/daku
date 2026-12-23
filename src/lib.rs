@@ -1,30 +1,7 @@
-//! Rust crate to interface with the [Daku API](https://github.com/ardaku/daku).
-//! This crate only works on wasm32 platforms supporting the daku api.
+//! Rust crate to interface with the [Daku API].  This crate only works on
+//! WebAssembly platforms supporting the daku api.
 //!
-//! # Concurrency model of Daku
-//!
-//! Daku is designed to run asynchronously with completion-based I/O.  A program
-//! will queue up [`Command`](ffi::Command)s over the course of running your
-//! async main to send with an [`ar()`](ffi::ar) call when all wakers have been
-//! awoken and `.await` yields with `Pending`.
-//!
-//! Daku doesn't use the concept of threads or shared memory.  You can still
-//! achieve parallelism by spawning isolated child apps over the "spawn" portal.
-//! These could be to either offload work or start a plugin.  These apps can be
-//! communicated to over their respective channels.
-//!
-//! # Special Rules
-//!
-//! Special handling can be taken care of by using `cargo-daku`
-//!
-//!  - Wasm32 memory export must be named `m`
-//!  - `main()` must be exported as `a`
-//!  - This crate exports the global ready list pointer `r`
-//!  - Any portals used must exist as a vector in the wasm file `daku` section
-//!    - This is not required if you don't use portals, and use custom commands
-//!      instead
-//!    - App metadata may also be put after that using the optional nucleide
-//!      extension
+//! [Daku API]: https://ardaku.org/daku/
 
 #![no_std]
 #![doc(

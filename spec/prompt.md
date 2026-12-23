@@ -1,4 +1,4 @@
-# 0x01 - Prompt
+# 0x01 - Prompt 🧪
 
 Receive a line of textual user input from a debugging console.
 

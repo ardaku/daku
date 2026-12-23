@@ -15,6 +15,13 @@
     )
     ```
 
+`Text` — UTF-8 Formatted Text
+  : ```kuru
+    struct Text: (
+        buff: Buff
+    )
+    ```
+
 `MsgQ` — Message Queue
   : ```kuru
     struct MsgQ: (
