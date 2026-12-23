@@ -26,7 +26,8 @@ fn main() {
     println!("{plugin} Setting up…");
 
     let current_dir = env::current_dir().expect("Couldn't get current dir");
-    let manifest = Manifest::from_path(current_dir.join("Cargo.toml")).expect("Failed to find Cargo.toml");
+    let manifest = Manifest::from_path(current_dir.join("Cargo.toml"))
+        .expect("Failed to find Cargo.toml");
     let package = manifest.package.as_ref().expect("Not a package");
     let name: &str = package.name.as_ref();
     let wasm_file = &format!("./target/bin/{name}.wasm");

@@ -1,4 +1,7 @@
-//! Daku primitive FFI types for Rust, and asynchronous request function
+//! Daku foreign function interface
+//!
+//! Primitive FFI types for Rust, ready list, and asynchronous request and
+//! debug function
 
 use core::mem;
 
@@ -116,3 +119,16 @@ extern "C" {
     /// Unstable debug call
     pub fn dbg(size: len, text: opt<byte>);
 }
+
+/// Address of the ready list `r`
+#[export_name = "r"]
+pub static READY_LIST_ADDRESS: usize = 0;
+
+/*
+/// Ready list pointed to by `r`
+pub static READY_LIST: LazyLock<List<opt<Command>>> = LazyLock::new(|| {
+    List {
+        size: 0,
+        addr: 0,
+    }
+});*/

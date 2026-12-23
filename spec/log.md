@@ -14,14 +14,15 @@ wouldn't result in a partially-formed log message).
 
  - `[_; _]`
    - `level: int` Log level
-    0. Fatal
-    1. Error
-    2. Warn
-    3. Info
-    4. Debug
-    5. Trace
-    6. Stdout
-    7. Stderr
+    0. Print (target "stdout"/"stderr")
+    1. Fatal
+    2. Critical
+    3. Error
+    4. Warn
+    5. Notice
+    6. Info
+    7. Debug
+    8. Trace
    - `log: opt[_]` Log target and message
      - `target: Text` Target name
      - `message: Text` Message to print
