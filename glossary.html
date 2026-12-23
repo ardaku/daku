@@ -180,11 +180,12 @@ required to cancel further <strong>events</strong>.</p>
 : A message queue is a data structure containing multiple <strong>messages</strong> which
 are sent from the <strong>guest</strong> to the <strong>host</strong> all at once.</p>
 <p>Event
-: A data structure shared between the <strong>host</strong> to the <strong>guest</strong> as the result
-of an asynchronous trigger.</p>
+: A data structure shared from the <strong>host</strong> to the <strong>guest</strong> as the result of
+an asynchronous trigger, and sent back to the <strong>host</strong> once the
+<strong>message queue</strong> is sent.</p>
 <p>Event Series
 : An unbounded series of <strong>events</strong> that starts and stops triggering based on
-messages.</p>
+messages; a data structure that seriates events.</p>
 <p>Stream
 : An <strong>Event Series</strong> that transfers data from the <strong>host</strong> to the <strong>guest</strong></p>
 <p>Sink

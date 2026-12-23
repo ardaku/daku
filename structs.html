@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>List - Daku API Specification</title>
+        <title>Structures - Daku API Specification</title>
 
 
         <!-- Custom HTML head -->
@@ -166,14 +166,15 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="list"><a class="header" href="#list">List</a></h1>
-<h2 id="type-listt"><a class="header" href="#type-listt"><em>Type</em>: <code>List[T]</code></a></h2>
-<p>List of elements of type <code>T</code></p>
-<h3 id="fields"><a class="header" href="#fields">Fields</a></h3>
-<ul>
-<li><code>size: int</code> Number of elements pointed to at <code>addr</code></li>
-<li><code>addr: ptr[T]</code> Packed list of <code>size</code> elements</li>
-</ul>
+                        <h1 id="structures"><a class="header" href="#structures">Structures</a></h1>
+<p><code>List</code> — Uniform collection of ordered elements
+: <code>kuru     struct List[T]: (         size: Size         data: Addr[T]     )     </code></p>
+<p><code>Buff</code> — Buffer
+: <code>kuru     struct Buff: (         list: List[Byte]     )     </code></p>
+<p><code>MsgQ</code> — Message Queue
+: <code>kuru     struct MsgQ: (         ready: List[Data]         queue: List[Data :: Daku]     )     </code></p>
+<p><code>Daku</code> — Daku Message (template)
+: <code>kuru     struct Daku: (         size: Size         chan: Size         data: List[_]         ...     )     </code></p>
 
                     </main>
 
@@ -183,7 +184,7 @@
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="buffer.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="runtime.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -197,7 +198,7 @@
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="buffer.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="runtime.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
