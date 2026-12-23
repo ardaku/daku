@@ -40,6 +40,10 @@ compile_error!("Target is not wasm32-daku");
 
 extern crate alloc;
 
+// New
+pub mod types;
+pub mod structs;
+
 pub mod ffi;
 
 pub mod api;

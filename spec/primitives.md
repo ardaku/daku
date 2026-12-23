@@ -23,6 +23,9 @@ Interpretations of this type can be represented as a union of these variants:
 `Nybl`
   : 4-bit integer
 
-`Fp32`
-  : 32-bit floating point (`Word(-1).Data().Fp32()` is only valid NaN
+`Bool`
+  : 1-bit integer
+
+`Real`
+  : 32-bit floating point (`Word(-1).Data().Real()` is only valid NaN
     representation)

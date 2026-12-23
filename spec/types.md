@@ -8,13 +8,13 @@ of `Size` on 64-bit WebAssembly.
   : ```kuru
     struct Vector: (
         # X position (-left +right)
-        x: Fp32
+        x: Real
         # Y position (-up +down)
-        y: Fp32
+        y: Real
         # Z position (-back +front)
-        z: Fp32
+        z: Real
         # W position (0 = vector, 1 = position)
-        w: Fp32
+        w: Real
     )
     ```
 
