@@ -171,7 +171,7 @@
 primitive types, these types are not union-backed.  So a <code>Word</code> is half the size
 of <code>Size</code> on 64-bit WebAssembly.</p>
 <p><code>Vector</code> — A 4-D floating point vector
-: <code>kuru     struct Vector: (         # X position (-left +right)         x: Fp32         # Y position (-up +down)         y: Fp32         # Z position (-back +front)         z: Fp32         # W position (0 = vector, 1 = position)         w: Fp32     )     </code></p>
+: <code>kuru     struct Vector: (         # X position (-left +right)         x: Real         # Y position (-up +down)         y: Real         # Z position (-back +front)         z: Real         # W position (0 = vector, 1 = position)         w: Real     )     </code></p>
 <p><code>Dimensions</code> — A 2-D integer width / height pair
 : <code>kuru     struct Dimensions: (         w: Half         h: Half     )     </code></p>
 

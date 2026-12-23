@@ -230,8 +230,10 @@ arbitrary bits on wasm32 and 64 arbitrary bits on wasm64.</p>
 : 8-bit integer</p>
 <p><code>Nybl</code>
 : 4-bit integer</p>
-<p><code>Fp32</code>
-: 32-bit floating point (<code>Word(-1).Data().Fp32()</code> is only valid NaN
+<p><code>Bool</code>
+: 1-bit integer</p>
+<p><code>Real</code>
+: 32-bit floating point (<code>Word(-1).Data().Real()</code> is only valid NaN
 representation)</p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="structures"><a class="header" href="#structures">Structures</a></h1>
 <p><code>List</code> — Uniform collection of ordered elements
@@ -354,7 +356,7 @@ portal IDs.</p>
 primitive types, these types are not union-backed.  So a <code>Word</code> is half the size
 of <code>Size</code> on 64-bit WebAssembly.</p>
 <p><code>Vector</code> — A 4-D floating point vector
-: <code>kuru     struct Vector: (         # X position (-left +right)         x: Fp32         # Y position (-up +down)         y: Fp32         # Z position (-back +front)         z: Fp32         # W position (0 = vector, 1 = position)         w: Fp32     )     </code></p>
+: <code>kuru     struct Vector: (         # X position (-left +right)         x: Real         # Y position (-up +down)         y: Real         # Z position (-back +front)         z: Real         # W position (0 = vector, 1 = position)         w: Real     )     </code></p>
 <p><code>Dimensions</code> — A 2-D integer width / height pair
 : <code>kuru     struct Dimensions: (         w: Half         h: Half     )     </code></p>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="positions"><a class="header" href="#positions">Positions</a></h1>
