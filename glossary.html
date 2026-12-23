@@ -167,29 +167,40 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="glossary"><a class="header" href="#glossary">Glossary</a></h1>
-<h3 id="guest"><a class="header" href="#guest">Guest</a></h3>
-<p>A program that interfaces with the Daku API.</p>
-<h3 id="host"><a class="header" href="#host">Host</a></h3>
-<p>The program that embeds the guest.</p>
-<h3 id="command"><a class="header" href="#command">Command</a></h3>
-<p>A command is a data structure that is sent from the guest to the host.
-All commands execute once and complete asynchronously.  Any command may be
-canceled.</p>
-<h3 id="channel"><a class="header" href="#channel">Channel</a></h3>
-<p>Channels receieve commands from the guest.  For the guest to receive data, the
-guest must send a memory address of a buffer to the host; The buffer then gets
-overwritten upon completion of the command.</p>
-<h3 id="portal"><a class="header" href="#portal">Portal</a></h3>
-<p>Portals are channels that get opened before execution of the guest WebAssembly
-module begins.  A custom command portal is always opened at channel 0.  Other
-portals can be opened using the portal extension, which provides
-system-interface APIs similar to what WASI does.</p>
+<p>Guest
+: A program that interfaces with the Daku API.</p>
+<p>Host
+: The program that embeds the <strong>guest</strong>.</p>
+<p>Message
+: A message is a data structure that is sent from the <strong>guest</strong> to the
+<strong>host</strong>.  Messages themselves are synchronous, although a number of
+<strong>events</strong> may become ready as a result of a message.  A new message is
+required to cancel further <strong>events</strong>.</p>
+<p>Message Queue
+: A message queue is a data structure containing multiple <strong>messages</strong> which
+are sent from the <strong>guest</strong> to the <strong>host</strong> all at once.</p>
+<p>Event
+: A data structure shared between the <strong>host</strong> to the <strong>guest</strong> as the result
+of an asynchronous trigger.</p>
+<p>Event Series
+: An unbounded series of <strong>events</strong> that starts and stops triggering based on
+messages.</p>
+<p>Stream
+: An <strong>Event Series</strong> that transfers data from the <strong>host</strong> to the <strong>guest</strong></p>
+<p>Sink
+: An <strong>Event Series</strong> that transfers data from the <strong>guest</strong> to the <strong>host</strong></p>
+<p>Channel
+: A channel is a unique index to receives <strong>messages</strong> from the <strong>guest</strong>.
+Different channels take different messages.</p>
+<p>Portal
+: A portal is a defined <strong>message</strong> API with optional <strong>event series</strong> for
+facilitating the <strong>guest</strong> interacting with the <strong>host</strong>.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="introduction.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="why.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
@@ -203,7 +214,7 @@ system-interface APIs similar to what WASI does.</p>
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="introduction.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="why.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
