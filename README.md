@@ -28,7 +28,7 @@ RUSTDOCFLAGS="--cfg daku" cargo doc --target=wasm32-unknown-unknown
 
 ## License
 
-Copyright © 2022-2025 The Daku Contributors.
+Copyright © 2022-2026 The Daku Contributors.
 
 Licensed under any of
  - Apache License, Version 2.0, ([LICENSE\_APACHE] or
