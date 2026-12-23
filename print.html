@@ -13,21 +13,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="highlight-css" href="highlight.css">
-        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
-        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
@@ -37,9 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-5e7c952c.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc.js"></script>
+        <script src="toc-848d92be.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -53,7 +53,7 @@
             </div>
         </div>
     </div>
-    <div id="body-container">
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
@@ -82,56 +82,59 @@
             html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
             let sidebar = null;
-            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            html.classList.remove('sidebar-visible');
-            html.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
                 <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
             </noscript>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -139,33 +142,38 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p>Daku is an asynchronous host interface abstraction API for WebAssembly plugins,
@@ -180,73 +188,114 @@ supported).</p>
 wasmtime or wasmi</li>
 <li><a href="https://github.com/ardaku/nucleide">Nucleide</a> will be a WebAssembly custom section specification for Daku apps</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="why"><a class="header" href="#why">Why?</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="why"><a class="header" href="#why">Why?</a></h1>
 <p>WebAssembly is cool, and sometimes you want a low-level asynchronous
 communication layer.  I initially started this project for use in the <a href="https://github.com/ardaku/quantii">Quantii</a>
 operating system.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="glossary"><a class="header" href="#glossary">Glossary</a></h1>
-<p>Guest
-: A program that interfaces with the Daku API.</p>
-<p>Host
-: The program that embeds the <strong>guest</strong>.</p>
-<p>Message
-: A message is a data structure that is sent from the <strong>guest</strong> to the
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="glossary"><a class="header" href="#glossary">Glossary</a></h1>
+<dl>
+<dt id="guest"><a class="header" href="#guest">Guest</a></dt>
+<dd>A program that interfaces with the Daku API.</dd>
+<dt id="host"><a class="header" href="#host">Host</a></dt>
+<dd>The program that embeds the <strong>guest</strong>.</dd>
+<dt id="message"><a class="header" href="#message">Message</a></dt>
+<dd>A message is a data structure that is sent from the <strong>guest</strong> to the
 <strong>host</strong>.  Messages themselves are synchronous, although a number of
 <strong>events</strong> may become ready as a result of a message.  A new message is
-required to cancel further <strong>events</strong>.</p>
-<p>Message Queue
-: A message queue is a data structure containing multiple <strong>messages</strong> which
-are sent from the <strong>guest</strong> to the <strong>host</strong> all at once.</p>
-<p>Event
-: A data structure shared from the <strong>host</strong> to the <strong>guest</strong> as the result of
+required to cancel further <strong>events</strong>.</dd>
+<dt id="message-queue"><a class="header" href="#message-queue">Message Queue</a></dt>
+<dd>A message queue is a data structure containing multiple <strong>messages</strong> which
+are sent from the <strong>guest</strong> to the <strong>host</strong> all at once.</dd>
+<dt id="event"><a class="header" href="#event">Event</a></dt>
+<dd>A data structure shared from the <strong>host</strong> to the <strong>guest</strong> as the result of
 an asynchronous trigger, and sent back to the <strong>host</strong> once the
-<strong>message queue</strong> is sent.</p>
-<p>Event Series
-: An unbounded series of <strong>events</strong> that starts and stops triggering based on
-messages; a data structure that seriates events.</p>
-<p>Stream
-: An <strong>Event Series</strong> that transfers data from the <strong>host</strong> to the <strong>guest</strong></p>
-<p>Sink
-: An <strong>Event Series</strong> that transfers data from the <strong>guest</strong> to the <strong>host</strong></p>
-<p>Channel
-: A channel is a unique index to receives <strong>messages</strong> from the <strong>guest</strong>.
-Different channels take different messages.</p>
-<p>Portal
-: A portal is a defined <strong>message</strong> API with optional <strong>event series</strong> for
-facilitating the <strong>guest</strong> interacting with the <strong>host</strong>.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="primitives"><a class="header" href="#primitives">Primitives</a></h1>
+<strong>message queue</strong> is sent.</dd>
+<dt id="event-series"><a class="header" href="#event-series">Event Series</a></dt>
+<dd>An unbounded series of <strong>events</strong> that starts and stops triggering based on
+messages; a data structure that seriates events.</dd>
+<dt id="stream"><a class="header" href="#stream">Stream</a></dt>
+<dd>An <strong>Event Series</strong> that transfers data from the <strong>host</strong> to the <strong>guest</strong></dd>
+<dt id="sink"><a class="header" href="#sink">Sink</a></dt>
+<dd>An <strong>Event Series</strong> that transfers data from the <strong>guest</strong> to the <strong>host</strong></dd>
+<dt id="channel"><a class="header" href="#channel">Channel</a></dt>
+<dd>A channel is a unique index to receives <strong>messages</strong> from the <strong>guest</strong>.
+Different channels take different messages.</dd>
+<dt id="portal"><a class="header" href="#portal">Portal</a></dt>
+<dd>A portal is a defined <strong>message</strong> API with optional <strong>event series</strong> for
+facilitating the <strong>guest</strong> interacting with the <strong>host</strong>.</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="primitives"><a class="header" href="#primitives">Primitives</a></h1>
 <p>The Daku API has one main primitive which is <code>Data</code>; a type that holds 32
 arbitrary bits on wasm32 and 64 arbitrary bits on wasm64.</p>
 <p>Interpretations of this type can be represented as a union of these variants:</p>
-<p><code>Addr[T]</code>
-: 32-bit (wasm32) or 64-bit (wasm64) pointer address to <code>T</code></p>
-<p><code>Size</code>
-: 32-bit (wasm32) or 64-bit (wasm64) integer</p>
-<p><code>Word</code>
-: 32-bit integer</p>
-<p><code>Half</code>
-: 16-bit integer</p>
-<p><code>Byte</code>
-: 8-bit integer</p>
-<p><code>Nybl</code>
-: 4-bit integer</p>
-<p><code>Bool</code>
-: 1-bit integer</p>
-<p><code>Real</code>
-: 32-bit floating point (<code>Word(-1).Data().Real()</code> is only valid NaN
-representation)</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="structures"><a class="header" href="#structures">Structures</a></h1>
-<p><code>List</code> — Uniform collection of ordered elements
-: <code>kuru     struct List[T]: (         size: Size         data: Addr[T]     )     </code></p>
-<p><code>Buff</code> — Buffer
-: <code>kuru     struct Buff: (         list: List[Byte]     )     </code></p>
-<p><code>Text</code> — UTF-8 Formatted Text
-: <code>kuru     struct Text: (         buff: Buff     )     </code></p>
-<p><code>MsgQ</code> — Message Queue
-: <code>kuru     struct MsgQ: (         ready: List[Data]         queue: List[Data :: Daku]     )     </code></p>
-<p><code>Daku</code> — Daku Message (template)
-: <code>kuru     struct Daku: (         size: Size         chan: Size         data: List[_]         ...     )     </code></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="runtime"><a class="header" href="#runtime">Runtime</a></h1>
+<dl>
+<dt id="addrt"><a class="header" href="#addrt"><code>Addr[T]</code></a></dt>
+<dd>32-bit (wasm32) or 64-bit (wasm64) pointer address to <code>T</code></dd>
+<dt id="size"><a class="header" href="#size"><code>Size</code></a></dt>
+<dd>32-bit (wasm32) or 64-bit (wasm64) integer</dd>
+<dt id="word"><a class="header" href="#word"><code>Word</code></a></dt>
+<dd>32-bit integer</dd>
+<dt id="half"><a class="header" href="#half"><code>Half</code></a></dt>
+<dd>16-bit integer</dd>
+<dt id="byte"><a class="header" href="#byte"><code>Byte</code></a></dt>
+<dd>8-bit integer</dd>
+<dt id="nybl"><a class="header" href="#nybl"><code>Nybl</code></a></dt>
+<dd>4-bit integer</dd>
+<dt id="bool"><a class="header" href="#bool"><code>Bool</code></a></dt>
+<dd>1-bit integer</dd>
+<dt id="real"><a class="header" href="#real"><code>Real</code></a></dt>
+<dd>32-bit floating point (<code>Word(-1).Data().Real()</code> is only valid NaN
+representation)</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="structures"><a class="header" href="#structures">Structures</a></h1>
+<dl>
+<dt id="list--uniform-collection-of-ordered-elements"><a class="header" href="#list--uniform-collection-of-ordered-elements"><code>List</code> — Uniform collection of ordered elements</a></dt>
+<dd>
+<pre><code class="language-kuru">struct List[T]: (
+    size: Size
+    data: Addr[T]
+)
+</code></pre>
+</dd>
+<dt id="buff--buffer"><a class="header" href="#buff--buffer"><code>Buff</code> — Buffer</a></dt>
+<dd>
+<pre><code class="language-kuru">struct Buff: (
+    list: List[Byte]
+)
+</code></pre>
+</dd>
+<dt id="text--utf-8-formatted-text"><a class="header" href="#text--utf-8-formatted-text"><code>Text</code> — UTF-8 Formatted Text</a></dt>
+<dd>
+<pre><code class="language-kuru">struct Text: (
+    buff: Buff
+)
+</code></pre>
+</dd>
+<dt id="msgq--message-queue"><a class="header" href="#msgq--message-queue"><code>MsgQ</code> — Message Queue</a></dt>
+<dd>
+<pre><code class="language-kuru">struct MsgQ: (
+    ready: List[Data]
+    queue: List[Data :: Daku]
+)
+</code></pre>
+</dd>
+<dt id="daku--daku-message-template"><a class="header" href="#daku--daku-message-template"><code>Daku</code> — Daku Message (template)</a></dt>
+<dd>
+<pre><code class="language-kuru">struct Daku: (
+    size: Size
+    chan: Size
+    data: List[_]
+    ...
+)
+</code></pre>
+</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="runtime"><a class="header" href="#runtime">Runtime</a></h1>
 <p>The Daku runtime defines how the <strong>host</strong> and <strong>guest</strong> communicate with each
 other.  The Daku runtime can be used without the <strong>portal</strong> specification if
 desired.  When using Daku, the guest target is a Daku plugin WebAssembly app.</p>
@@ -294,7 +343,7 @@ threads)</li>
 </code></pre>
 <h2 id="plugin-communication-flow"><a class="header" href="#plugin-communication-flow">Plugin Communication Flow</a></h2>
 <ul>
-<li><strong>Host</strong> calls <strong>guest's</strong> <code>q()</code> func</li>
+<li><strong>Host</strong> calls <strong>guest’s</strong> <code>q()</code> func</li>
 <li>Guest generates <strong>messages</strong> to queue and returns them</li>
 <li>Host waits for a number of messages to be processed and calls <code>q()</code> again
 <ul>
@@ -308,7 +357,8 @@ same time) is ready</li>
 <li>Continue until host sets the ready list capacity to zero, when the host
 stops running the guest plugin</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="channels"><a class="header" href="#channels">Channels</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="channels"><a class="header" href="#channels">Channels</a></h1>
 <p>A <strong>guest</strong> can send data on a <strong>channel</strong> to the <strong>host</strong> through a
 <strong>message</strong>.  There are three types of channels.</p>
 <h2 id="channel-0"><a class="header" href="#channel-0">Channel 0</a></h2>
@@ -338,7 +388,8 @@ be opened or closed.  Opening a device channel happens via an event series.
 They are allocated starting after the last portal channel.  A garbage list is
 used when a device channel is closed for allocating new channels with the lowest
 ID available.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="daku-custom-section"><a class="header" href="#daku-custom-section">Daku Custom Section</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="daku-custom-section"><a class="header" href="#daku-custom-section">Daku Custom Section</a></h1>
 <p>The Daku custom section is a WebAssembly custom section that must follow the
 order of conventional sections</p>
 <ol>
@@ -351,15 +402,37 @@ order of conventional sections</p>
 portal IDs.</p>
 <p>For details on the experimental nucleide extension see
 <a href="https://docs.rs/nucleide/latest/nucleide/#daku-daku">https://docs.rs/nucleide/latest/nucleide/#daku-daku</a></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="portal-types"><a class="header" href="#portal-types">Portal Types</a></h1>
-<p>There are common type definitions shared between the portals' APIs.  Unlike the
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="portal-types"><a class="header" href="#portal-types">Portal Types</a></h1>
+<p>There are common type definitions shared between the portals’ APIs.  Unlike the
 primitive types, these types are not union-backed.  So a <code>Word</code> is half the size
 of <code>Size</code> on 64-bit WebAssembly.</p>
-<p><code>Vector</code> — A 4-D floating point vector
-: <code>kuru     struct Vector: (         # X position (-left +right)         x: Real         # Y position (-up +down)         y: Real         # Z position (-back +front)         z: Real         # W position (0 = vector, 1 = position)         w: Real     )     </code></p>
-<p><code>Dimensions</code> — A 2-D integer width / height pair
-: <code>kuru     struct Dimensions: (         w: Half         h: Half     )     </code></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="positions"><a class="header" href="#positions">Positions</a></h1>
+<dl>
+<dt id="vector--a-4-d-floating-point-vector"><a class="header" href="#vector--a-4-d-floating-point-vector"><code>Vector</code> — A 4-D floating point vector</a></dt>
+<dd>
+<pre><code class="language-kuru">struct Vector: (
+    # X position (-left +right)
+    x: Real
+    # Y position (-up +down)
+    y: Real
+    # Z position (-back +front)
+    z: Real
+    # W position (0 = vector, 1 = position)
+    w: Real
+)
+</code></pre>
+</dd>
+<dt id="dimensions--a-2-d-integer-width--height-pair"><a class="header" href="#dimensions--a-2-d-integer-width--height-pair"><code>Dimensions</code> — A 2-D integer width / height pair</a></dt>
+<dd>
+<pre><code class="language-kuru">struct Dimensions: (
+    w: Half
+    h: Half
+)
+</code></pre>
+</dd>
+</dl>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="positions"><a class="header" href="#positions">Positions</a></h1>
 <h2 id="type-positions-subtype-of-list"><a class="header" href="#type-positions-subtype-of-list"><em>Type</em>: <code>Positions</code> (subtype of <code>List</code>)</a></h2>
 <p>A list of audio channel physical positions relative to the user at the origin.</p>
 <p>The position must either be a unit vector (length of 1) or all zeros (center).</p>
@@ -374,7 +447,8 @@ of <code>Size</code> on 64-bit WebAssembly.</p>
 </ul>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="audio"><a class="header" href="#audio">Audio</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="audio"><a class="header" href="#audio">Audio</a></h1>
 <h2 id="type-audio"><a class="header" href="#type-audio"><em>Type</em>: <code>Audio</code></a></h2>
 <p>A buffer of floating-point audio.</p>
 <h3 id="fields-1"><a class="header" href="#fields-1">Fields</a></h3>
@@ -463,7 +537,8 @@ FLAC/SMPTE/ITU-R recommendations.</li>
 </ol>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="raster"><a class="header" href="#raster">Raster</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="raster"><a class="header" href="#raster">Raster</a></h1>
 <h2 id="type-raster"><a class="header" href="#type-raster"><em>Type</em>: <code>Raster</code></a></h2>
 <p>A buffer of pixels (image, picture, video, etc.).</p>
 <h3 id="fields-2"><a class="header" href="#fields-2">Fields</a></h3>
@@ -486,7 +561,8 @@ format.</li>
 </ul>
 </li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="timestamp"><a class="header" href="#timestamp">Timestamp</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="timestamp"><a class="header" href="#timestamp">Timestamp</a></h1>
 <h2 id="type-timestamp"><a class="header" href="#type-timestamp"><em>Type</em>: <code>Timestamp</code></a></h2>
 <p>The number of TAI microseconds since Jan 1 00:00:00.000_000, year 0 in
 <a href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601:2004</a></p>
@@ -503,7 +579,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <ul>
 <li><code>micros: long</code></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="date"><a class="header" href="#date">Date</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="date"><a class="header" href="#date">Date</a></h1>
 <h2 id="type-date"><a class="header" href="#type-date"><em>Type</em>: <code>Date</code></a></h2>
 <p>A naïve date (unspecified timezone)</p>
 <h3 id="fields-4"><a class="header" href="#fields-4">Fields</a></h3>
@@ -512,7 +589,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>month: byte</code> Range: 1 ~ 12</li>
 <li><code>day: byte</code> Range: (of week: 1 ~ 7) &lt;&lt; 5 | (of month: 1 ~ 31)</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="time"><a class="header" href="#time">Time</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="time"><a class="header" href="#time">Time</a></h1>
 <h2 id="type-time"><a class="header" href="#type-time"><em>Type</em>: <code>Time</code></a></h2>
 <p>A naïve time (unspecified timezone)</p>
 <h3 id="fields-5"><a class="header" href="#fields-5">Fields</a></h3>
@@ -521,7 +599,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>minute: byte</code> Range: 1 ~ 59</li>
 <li><code>millis: half</code> Range: 0 ~ 60_999 (can represent leap seconds)</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="datetime"><a class="header" href="#datetime">DateTime</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="datetime"><a class="header" href="#datetime">DateTime</a></h1>
 <h2 id="type-datetime"><a class="header" href="#type-datetime"><em>Type</em>: <code>DateTime</code></a></h2>
 <p>A naïve date and time (unspecified timezone)</p>
 <h3 id="fields-6"><a class="header" href="#fields-6">Fields</a></h3>
@@ -529,7 +608,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>date: Date</code> The date</li>
 <li><code>time: Time</code> The time</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="lang"><a class="header" href="#lang">Lang</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="lang"><a class="header" href="#lang">Lang</a></h1>
 <h2 id="type-lang"><a class="header" href="#type-lang"><em>Type</em>: <code>Lang</code></a></h2>
 <p>Spoken language</p>
 <h3 id="fields-7"><a class="header" href="#fields-7">Fields</a></h3>
@@ -541,7 +621,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>en</code>: English</li>
 <li><code>eo</code>: Esperanto</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="region"><a class="header" href="#region">Region</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="region"><a class="header" href="#region">Region</a></h1>
 <h2 id="type-region"><a class="header" href="#type-region"><em>Type</em>: <code>Region</code></a></h2>
 <p>Region code</p>
 <h3 id="fields-8"><a class="header" href="#fields-8">Fields</a></h3>
@@ -553,7 +634,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>US</code>: United States</li>
 <li><code>GB</code>: Great Britain / UK</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="langregion"><a class="header" href="#langregion">LangRegion</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="langregion"><a class="header" href="#langregion">LangRegion</a></h1>
 <h2 id="type-langregion"><a class="header" href="#type-langregion"><em>Type</em>: <code>LangRegion</code></a></h2>
 <p>A spoken language plus a region code for dialect</p>
 <h3 id="fields-9"><a class="header" href="#fields-9">Fields</a></h3>
@@ -561,7 +643,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>lang: Lang</code> The language</li>
 <li><code>region: Region</code> The region to specify dialect</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="leapsecond"><a class="header" href="#leapsecond">LeapSecond</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="leapsecond"><a class="header" href="#leapsecond">LeapSecond</a></h1>
 <h2 id="type-leapsecond"><a class="header" href="#type-leapsecond"><em>Type</em>: <code>LeapSecond</code></a></h2>
 <p>A leap second</p>
 <h3 id="fields-10"><a class="header" href="#fields-10">Fields</a></h3>
@@ -570,7 +653,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>month: byte</code> Always the last day of the month (0-11)</li>
 <li><code>delta: byte</code> Direction (either -1 or +1)</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="timedesignation"><a class="header" href="#timedesignation">TimeDesignation</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="timedesignation"><a class="header" href="#timedesignation">TimeDesignation</a></h1>
 <h2 id="type-timedesignation"><a class="header" href="#type-timedesignation"><em>Type</em>: <code>TimeDesignation</code></a></h2>
 <p>Name of a timezone</p>
 <h3 id="fields-11"><a class="header" href="#fields-11">Fields</a></h3>
@@ -581,7 +665,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <ol start="0">
 <li>UTC</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="timeadjustment"><a class="header" href="#timeadjustment">TimeAdjustment</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="timeadjustment"><a class="header" href="#timeadjustment">TimeAdjustment</a></h1>
 <h2 id="type-timeadjustment"><a class="header" href="#type-timeadjustment"><em>Type</em>: <code>TimeAdjustment</code></a></h2>
 <p>A time adjustment like daylight savings time</p>
 <h3 id="fields-12"><a class="header" href="#fields-12">Fields</a></h3>
@@ -589,7 +674,8 @@ being represented as repeat of previous second as it would be in unix time.</li>
 <li><code>old: DateTime</code> Old time</li>
 <li><code>new: DateTime</code> New time</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="timezone"><a class="header" href="#timezone">TimeZone</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="timezone"><a class="header" href="#timezone">TimeZone</a></h1>
 <h2 id="type-timezone"><a class="header" href="#type-timezone"><em>Type</em>: <code>TimeZone</code></a></h2>
 <p>A timezone specification</p>
 <h3 id="fields-13"><a class="header" href="#fields-13">Fields</a></h3>
@@ -601,24 +687,26 @@ year 0</li>
 <li><code>adjustments: List[TimeAdjustment]</code> List of adjustments made in this timezone</li>
 <li><code>leap_seconds: List[LeapSecond]</code>: List of leap seconds</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="portals-"><a class="header" href="#portals-">Portals 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="portals-"><a class="header" href="#portals-">Portals 🧪</a></h1>
 <p>Portals allow Daku applications to interface with the hardware and environment /
 OS.  The environment is not required to grant access to all portals requested by
 the application, and may either stop the application or mock out a fake
-implementation to protect the user's privacy.</p>
-<p>Implementations of portals should strive to be "as mathematical" as possible,
-meaning that there's no fancy engineering abstractions - just sending and
+implementation to protect the user’s privacy.</p>
+<p>Implementations of portals should strive to be “as mathematical” as possible,
+meaning that there’s no fancy engineering abstractions - just sending and
 receiving data and defining the required functionality.  This is to reduce the
-risk for possibly needing to deprecating portals in the future.  That said, it's
+risk for possibly needing to deprecating portals in the future.  That said, it’s
 ok to pack smaller pieces of data into one value if 32-bits can be guaranteed to
 most likely never be needed.</p>
-<p>Portals should also make use of shared high-level <a href="./types.html">types</a>.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x00---log-"><a class="header" href="#0x00---log-">0x00 - Log 🧪</a></h1>
+<p>Portals should also make use of shared high-level <a href="#portal-types">types</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x00---log-"><a class="header" href="#0x00---log-">0x00 - Log 🧪</a></h1>
 <p>Log a message with an associated target and log level, usually to help with
 debugging.</p>
 <h2 id="readiness"><a class="header" href="#readiness">Readiness</a></h2>
 <p>Becomes ready once logging has completed (stopping the process after ready
-wouldn't result in a partially-formed log message).</p>
+wouldn’t result in a partially-formed log message).</p>
 <h2 id="command-log"><a class="header" href="#command-log"><em>Command</em>: <code>Log</code></a></h2>
 <h3 id="fields-14"><a class="header" href="#fields-14">Fields</a></h3>
 <ul>
@@ -627,7 +715,7 @@ wouldn't result in a partially-formed log message).</p>
 <li><code>level: int</code> Log level</li>
 </ul>
 <ol start="0">
-<li>Print (target "stdout"/"stderr")</li>
+<li>Print (target “stdout”/“stderr”)</li>
 <li>Fatal</li>
 <li>Critical</li>
 <li>Error</li>
@@ -654,9 +742,10 @@ wouldn't result in a partially-formed log message).</p>
 <li>If address at <code>message.addr + message.size - 1</code> has no page</li>
 <li>If address at <code>target.addr + target.size - 1</code> has no page</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x01---prompt-"><a class="header" href="#0x01---prompt-">0x01 - Prompt 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x01---prompt-"><a class="header" href="#0x01---prompt-">0x01 - Prompt 🧪</a></h1>
 <p>Receive a line of textual user input from a debugging console.</p>
-<p>The text appended to the buffer won't contain the newline character.</p>
+<p>The text appended to the buffer won’t contain the newline character.</p>
 <h2 id="readiness-1"><a class="header" href="#readiness-1">Readiness</a></h2>
 <p>Becomes ready once a line of text has been entered.  With either</p>
 <ol>
@@ -676,7 +765,8 @@ wouldn't result in a partially-formed log message).</p>
 <li>If address at (input) <code>command.addr + capacity</code> has no page</li>
 <li>If address at <code>capacity + 3</code> has no page</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x02---fetch-"><a class="header" href="#0x02---fetch-">0x02 - Fetch 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x02---fetch-"><a class="header" href="#0x02---fetch-">0x02 - Fetch 🧪</a></h1>
 <p>Do an HTTPS request to specified URL.</p>
 <p>SSE is expected to be implemented as an abstraction over this API (rather than
 be provided as its own portal).</p>
@@ -687,7 +777,7 @@ follow in the order of the ready list.</p>
 <h2 id="readiness-2"><a class="header" href="#readiness-2">Readiness</a></h2>
 <p>Becomes ready once either</p>
 <ul>
-<li>The resource host can't be reached (network error), <code>capacity</code> set to 0.</li>
+<li>The resource host can’t be reached (network error), <code>capacity</code> set to 0.</li>
 <li>The resource host hung up, <code>capacity</code> set to 0.</li>
 <li>The resource host has sent back a chunk of the resource (a new device
 channel has been opened)
@@ -723,7 +813,7 @@ digits separated by <code>:</code>, and <code>]</code>.  A grouping of consecuti
 can be replaced with <code>::</code>, rather than requiring all 8 numbers.</li>
 </ul>
 </li>
-<li>If <code>url</code> after domain/IP doesn't either start with one of <code>:/?</code> or end</li>
+<li>If <code>url</code> after domain/IP doesn’t either start with one of <code>:/?</code> or end</li>
 <li>If <code>url</code> sections <code>:/?</code> are out of order</li>
 <li>If <code>url</code> port after <code>:</code> is not in range 0~65535</li>
 <li>If <code>url</code> path after <code>/</code> is not <code>a~z</code>, <code>A~Z</code>, <code>-</code>, <code>_</code>, <code>%</code>, <code>.</code>, <code>~</code>, <code>+</code>,
@@ -744,7 +834,8 @@ allowed)</li>
 <li>If address at <code>capacity + 3</code> has no page</li>
 <li>If address at <code>buffer + 3</code> has no page</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="device-host-"><a class="header" href="#device-host-"><em>Device</em>: Host 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="device-host-"><a class="header" href="#device-host-"><em>Device</em>: Host 🧪</a></h1>
 <p>Channel representing an HTTPS connection to a server.</p>
 <h2 id="type-fetcherror"><a class="header" href="#type-fetcherror"><em>Type</em>: <code>FetchError</code></a></h2>
 <p>An error may be indicated once either <code>Fetch</code> or <code>Host</code> command becomes ready.</p>
@@ -758,7 +849,7 @@ an error code:</p>
 <h2 id="readiness-3"><a class="header" href="#readiness-3">Readiness</a></h2>
 <p>Becomes ready once either</p>
 <ul>
-<li>The resource host can't be reached (network error), <code>capacity</code> set to 0.</li>
+<li>The resource host can’t be reached (network error), <code>capacity</code> set to 0.</li>
 <li>The resource host hung up, <code>capacity</code> set to 0.</li>
 <li>The resource host has sent back a chunk of the resource (a new device
 channel has been opened)
@@ -779,7 +870,8 @@ channel has been opened)
 <ol start="0">
 <li>If variant is unknown (not <code>0</code> or <code>1</code>)</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x03---serve-"><a class="header" href="#0x03---serve-">0x03 - Serve 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x03---serve-"><a class="header" href="#0x03---serve-">0x03 - Serve 🧪</a></h1>
 <p>Serve resources over HTTPS.</p>
 <p>SSE is expected to be implemented as an abstraction over this API (rather than
 be provided as its own portal).</p>
@@ -826,7 +918,8 @@ maximum set with <code>connections</code></li>
 <li>If <code>port = 0</code> (local only) and <code>connections</code> sign bit is negative</li>
 <li>If address at <code>errors + 3</code> has no page</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="device-client-"><a class="header" href="#device-client-"><em>Device</em>: Client 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="device-client-"><a class="header" href="#device-client-"><em>Device</em>: Client 🧪</a></h1>
 <p>Channel representing an HTTPS connection to a client.</p>
 <h2 id="type-poll"><a class="header" href="#type-poll"><em>Type</em>: <code>Poll</code></a></h2>
 <h3 id="variants-int-2"><a class="header" href="#variants-int-2">Variants (<code>int</code>)</a></h3>
@@ -876,22 +969,38 @@ error is set to 0).</li>
 <li>If address at <code>request.capacity + 3</code>  has no page</li>
 <li>If address at <code>request.headers_content.addr + request.capacity</code> has no page</li>
 </ol>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x04---speakers-"><a class="header" href="#0x04---speakers-">0x04 - Speakers 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x05---microphone-"><a class="header" href="#0x05---microphone-">0x05 - Microphone 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x06---screen-"><a class="header" href="#0x06---screen-">0x06 - Screen 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x07---camera-"><a class="header" href="#0x07---camera-">0x07 - Camera 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x08---window-"><a class="header" href="#0x08---window-">0x08 - Window 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x09---spawn-"><a class="header" href="#0x09---spawn-">0x09 - Spawn 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x0a---user-"><a class="header" href="#0x0a---user-">0x0A - User 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x0b---preferences-"><a class="header" href="#0x0b---preferences-">0x0B - Preferences 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x0c---system-"><a class="header" href="#0x0c---system-">0x0C - System 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x0d---about-"><a class="header" href="#0x0d---about-">0x0D - About 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x0e---file-"><a class="header" href="#0x0e---file-">0x0E - File 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x0f---hid-"><a class="header" href="#0x0f---hid-">0x0F - Hid 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x10---timer-"><a class="header" href="#0x10---timer-">0x10 - Timer 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x11---clock-"><a class="header" href="#0x11---clock-">0x11 - Clock 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x12---gpu-"><a class="header" href="#0x12---gpu-">0x12 - Gpu 🧪</a></h1>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="0x13---location-"><a class="header" href="#0x13---location-">0x13 - Location 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x04---speakers-"><a class="header" href="#0x04---speakers-">0x04 - Speakers 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x05---microphone-"><a class="header" href="#0x05---microphone-">0x05 - Microphone 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x06---screen-"><a class="header" href="#0x06---screen-">0x06 - Screen 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x07---camera-"><a class="header" href="#0x07---camera-">0x07 - Camera 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x08---window-"><a class="header" href="#0x08---window-">0x08 - Window 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x09---spawn-"><a class="header" href="#0x09---spawn-">0x09 - Spawn 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x0a---user-"><a class="header" href="#0x0a---user-">0x0A - User 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x0b---preferences-"><a class="header" href="#0x0b---preferences-">0x0B - Preferences 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x0c---system-"><a class="header" href="#0x0c---system-">0x0C - System 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x0d---about-"><a class="header" href="#0x0d---about-">0x0D - About 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x0e---file-"><a class="header" href="#0x0e---file-">0x0E - File 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x0f---hid-"><a class="header" href="#0x0f---hid-">0x0F - Hid 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x10---timer-"><a class="header" href="#0x10---timer-">0x10 - Timer 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x11---clock-"><a class="header" href="#0x11---clock-">0x11 - Clock 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x12---gpu-"><a class="header" href="#0x12---gpu-">0x12 - Gpu 🧪</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="0x13---location-"><a class="header" href="#0x13---location-">0x13 - Location 🧪</a></h1>
 
                     </main>
 
@@ -910,6 +1019,11 @@ error is set to 0).</li>
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -918,13 +1032,13 @@ error is set to 0).</li>
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
 
         <!-- Custom JS scripts -->
 
@@ -933,6 +1047,7 @@ error is set to 0).</li>
             window.setTimeout(window.print, 100);
         });
         </script>
+
 
     </div>
     </body>
